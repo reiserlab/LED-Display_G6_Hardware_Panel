@@ -1,0 +1,32 @@
+# Overrides for tools/jlc_cost_estimate.py
+
+# PCB fabrication: order totals in USD copied from https://cart.jlcpcb.com/quote
+# (6 layers, 45 x 45 mm, ENIG). Without an entry for a quantity the script
+# falls back to its rough area model.
+[fab.quotes]
+# 5 = 0.00
+# 25 = 0.00
+# 100 = 0.00
+# 500 = 0.00
+# 1000 = 0.00
+
+# The four LEDs are bought on reels from Yongyu and consigned to JLCPCB.
+# Yellow and red prices: proforma invoice HY26101401 (2026-10-14).
+# Violet and blue have no invoice in the repo; they use the JLCPCB list price.
+[parts.C43790508] # violet YY0402PU-NN3S0-T1AR4
+consigned = true
+order_multiple = 3000
+
+[parts.C44599418] # blue YY0402BL-NN1S0-T1AR4
+consigned = true
+order_multiple = 3000
+
+[parts.C9900325345] # yellow YY0402YE-RN3S0-T1AR4
+consigned = true
+unit_price = 0.021
+order_multiple = 3000
+
+[parts.C9900325346] # red YY0402RE-RN3S0-T1AR4
+consigned = true
+unit_price = 0.020
+order_multiple = 3000
